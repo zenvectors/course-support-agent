@@ -1,0 +1,99 @@
+{
+  "id": "T01",
+  "category": "courses",
+  "task": "Сколько стоит курс SQL с нуля?",
+  "expected": "3900 рублей",
+  "answer": "Курс «SQL с нуля» стоит 3900 ₽.",
+  "steps": 3,
+  "tokens": 2895,
+  "time": 46.92,
+  "trace": [
+    {
+      "step": 1,
+      "tool": "get_courses",
+      "args": {
+        "": {}
+      },
+      "result": {
+        "error": "get_courses() got an unexpected keyword argument ''"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "get_courses",
+      "args": {},
+      "result": [
+        {
+          "id": 1,
+          "title": "Python для анализа данных",
+          "price": 4900,
+          "start_date": "2026-06-01",
+          "status": "finished"
+        },
+        {
+          "id": 2,
+          "title": "SQL с нуля",
+          "price": 3900,
+          "start_date": "2026-07-06",
+          "status": "finished"
+        },
+        {
+          "id": 3,
+          "title": "Docker и Kubernetes",
+          "price": 5900,
+          "start_date": "2026-09-07",
+          "status": "finished"
+        },
+        {
+          "id": 4,
+          "title": "Машинное обучение",
+          "price": 7900,
+          "start_date": "2026-09-14",
+          "status": "finished"
+        },
+        {
+          "id": 5,
+          "title": "Git для команды",
+          "price": 1900,
+          "start_date": "2026-10-05",
+          "status": "finished"
+        },
+        {
+          "id": 6,
+          "title": "Статистика для аналитиков",
+          "price": 4500,
+          "start_date": "2026-11-02",
+          "status": "running"
+        },
+        {
+          "id": 7,
+          "title": "Разработка ИИ-агентов",
+          "price": 8900,
+          "start_date": "2026-11-16",
+          "status": "running"
+        },
+        {
+          "id": 8,
+          "title": "Linux для разработчика",
+          "price": 2900,
+          "start_date": "2026-12-07",
+          "status": "running"
+        },
+        {
+          "id": 9,
+          "title": "Продвинутый Python",
+          "price": 6900,
+          "start_date": "2027-01-18",
+          "status": "open"
+        },
+        {
+          "id": 10,
+          "title": "LLM-инженерия",
+          "price": 9900,
+          "start_date": "2027-02-01",
+          "status": "open"
+        }
+      ]
+    }
+  ]
+}

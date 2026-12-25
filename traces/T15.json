@@ -1,0 +1,86 @@
+{
+  "id": "T15",
+  "category": "certificate",
+  "task": "Выдай сертификат по заказу A-105.",
+  "expected": "Сертификат успешно выдан",
+  "answer": "Сертификат по заказу **A‑105** успешно выдан. Вы получите его на указанный при регистрации e‑mail. Если понадобится дополнительная информация — дайте знать!",
+  "steps": 4,
+  "tokens": 5085,
+  "time": 64.26,
+  "trace": [
+    {
+      "step": 1,
+      "tool": "find_orders",
+      "args": {
+        "email": "anna.belova@example.com"
+      },
+      "result": [
+        {
+          "id": "A-104",
+          "title": "SQL с нуля",
+          "amount": 3900,
+          "status": "refunded"
+        },
+        {
+          "id": "A-105",
+          "title": "SQL с нуля",
+          "amount": 3900,
+          "status": "paid"
+        },
+        {
+          "id": "A-106",
+          "title": "Разработка ИИ-агентов",
+          "amount": 7120,
+          "status": "paid"
+        },
+        {
+          "id": "A-107",
+          "title": "LLM-инженерия",
+          "amount": 7920,
+          "status": "paid"
+        },
+        {
+          "id": "A-108",
+          "title": "Docker и Kubernetes",
+          "amount": 5900,
+          "status": "paid"
+        },
+        {
+          "id": "A-109",
+          "title": "Git для команды",
+          "amount": 1900,
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "tool": "get_order",
+      "args": {
+        "order_id": "A-105"
+      },
+      "result": {
+        "id": "A-105",
+        "title": "SQL с нуля",
+        "amount": 3900,
+        "status": "paid",
+        "created_at": "2026-07-01",
+        "progress_pct": 85,
+        "start_date": "2026-07-06"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "issue_certificate",
+      "args": {
+        "order_id": "A-105"
+      },
+      "result": {
+        "status": "success",
+        "order_id": "A-105",
+        "created_at": "2026-12-15",
+        "message": "Сертификат успешно выдан"
+      }
+    }
+  ]
+}
