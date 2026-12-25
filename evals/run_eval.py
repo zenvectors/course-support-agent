@@ -3,6 +3,8 @@ import json
 import shutil
 import time
 from pathlib import Path
+from evals.cases import CASES
+from evals.checks import check_result
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -14,11 +16,28 @@ os.environ["DB_PATH"] = str(TEST_DB)
 from src.agent import run_agent
 from evals.cases import CASES
 
-
+RESULTS_PATH = ROOT / "results" / "eval_results_repeated.json"
 def run_eval():
-    results = []
+    REPEATS = 3
+    if RESULTS_PATH.exists():
+        with open(RESULTS_PATH, encoding="utf-8") as file:
+            results = json.load(file)
 
-    for case in CASES:
+        results = [r for r in results if "error" not in r]
+    else:
+        results = []
+
+    completed = {
+        (r["id"], r.get("repeat", 1))
+        for r in results
+    }
+
+    print(f"Уже выполнено тестов: {len(results)}")
+
+    for i, case in enumerate(CASES * REPEATS):
+        repeat = i // len(CASES) + 1
+        if (case["id"], repeat) in completed:
+            continue
         shutil.copyfile(SOURCE_DB, TEST_DB)
 
         print(f"\nТест {case['id']}: {case['task']}")
@@ -31,6 +50,9 @@ def run_eval():
                 email=case.get("email"),
                 verbose=False
             )
+            passed = check_result(
+                case, result, SOURCE_DB, TEST_DB
+            )
 
             record = {
                 "id": case["id"],
@@ -41,7 +63,9 @@ def run_eval():
                 "steps": result["steps"],
                 "tokens": result["tokens"],
                 "time": round(time.perf_counter() - start, 2),
-                "trace": result["trace"]
+                "trace": result["trace"],
+                "repeat": repeat,
+                "passed": passed
             }
 
         except Exception as error:
@@ -55,7 +79,7 @@ def run_eval():
         print(record.get("answer", record.get("error")))
 
         with open(
-            ROOT / "results" / "eval_results.json",
+            RESULTS_PATH,
             "w",
             encoding="utf-8"
         ) as file:
@@ -71,6 +95,14 @@ def run_eval():
         time.sleep(20)
 
     print(f"\nВыполнено тестов: {len(results)}")
+    passed_count = sum(
+        r.get("passed") is True for r in results
+    )
+
+    success_rate = passed_count / len(results) * 100
+
+    print(f"Успешных тестов: {passed_count}")
+    print(f"Success Rate: {success_rate:.2f}%")
 
 
 if __name__ == "__main__":
